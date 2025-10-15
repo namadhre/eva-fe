@@ -18,7 +18,18 @@ const DoctorHeader = () => {
 
   const handleMenuAction = (action) => {
     setIsMenuOpen(false);
-    console.log(action);
+    
+    if (action === 'logout') {
+      // Clear any stored user data (localStorage, sessionStorage, etc.)
+      localStorage.removeItem('user');
+      sessionStorage.clear();
+      
+      // Redirect to login page
+      navigate('/login');
+    } else {
+      // Handle other menu actions here
+      console.log(action);
+    }
   };
 
   useEffect(() => {
