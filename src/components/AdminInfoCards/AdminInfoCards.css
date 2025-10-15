@@ -1,0 +1,78 @@
+.admin-info-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.admin-info-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+}
+
+.info-card-title {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.info-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-card-label {
+  font-size: 0.875rem;
+  color: #868e96;
+}
+
+.info-card-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .admin-info-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .admin-info-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-info-cards-grid {
+    gap: 1rem;
+  }
+
+  .admin-info-card {
+    padding: 1rem;
+  }
+
+  .info-card-title {
+    font-size: 0.95rem;
+  }
+
+  .info-card-label {
+    font-size: 0.8rem;
+  }
+
+  .info-card-value {
+    font-size: 0.875rem;
+  }
+}
+

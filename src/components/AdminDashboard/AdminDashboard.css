@@ -1,0 +1,30 @@
+.admin-dashboard {
+  flex: 1;
+  padding: 2rem;
+  background-color: #f8f9fa;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .admin-dashboard {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard {
+    padding: 1rem;
+    padding-bottom: 80px; /* Space for bottom navigation */
+    min-height: calc(100vh - 65px);
+  }
+}
+

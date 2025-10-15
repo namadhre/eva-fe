@@ -1,20 +1,22 @@
 import { Provider } from 'react-redux';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import store from './redux/store';
-import Header from './components/Header/Header';
-import Sidebar from './components/Sidebar/Sidebar';
-import Dashboard from './components/Dashboard/Dashboard';
+import PatientPage from './pages/PatientPage';
+import AdminPage from './pages/AdminPage';
+import DoctorPage from './pages/DoctorPage';
 import './App.css';
 
 function App() {
   return (
     <Provider store={store}>
-      <div className="app">
-        <Header />
-        <div className="app-body">
-          <Sidebar />
-          <Dashboard />
-        </div>
-      </div>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Navigate to="/patients" replace />} />
+          <Route path="/patients" element={<PatientPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/doctors" element={<DoctorPage />} />
+        </Routes>
+      </BrowserRouter>
     </Provider>
   );
 }

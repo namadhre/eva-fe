@@ -1,0 +1,75 @@
+.doctor-dashboard {
+  flex: 1;
+  padding: 2rem;
+  background-color: #f8f9fa;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.doctor-welcome-section {
+  margin-bottom: 2rem;
+}
+
+.doctor-welcome-section h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.doctor-welcome-section p {
+  margin: 0;
+  font-size: 1rem;
+  color: #868e96;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .doctor-dashboard {
+    padding: 1.5rem;
+  }
+
+  .doctor-welcome-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .doctor-welcome-section p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .doctor-dashboard {
+    padding: 1rem;
+  }
+
+  .doctor-welcome-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .doctor-welcome-section h2 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .doctor-dashboard {
+    padding: 1rem;
+    padding-bottom: 80px; /* Space for bottom navigation */
+    min-height: calc(100vh - 65px);
+  }
+
+  .doctor-welcome-section {
+    margin-bottom: 1rem;
+  }
+
+  .doctor-welcome-section h2 {
+    font-size: 1.1rem;
+  }
+
+  .doctor-welcome-section p {
+    font-size: 0.875rem;
+  }
+}
+

@@ -1,8 +1,45 @@
+import { useState, useRef, useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { BellIcon, UserIcon } from '../../assets/icons';
 import './Header.css';
 
 const Header = () => {
   const user = useSelector((state) => state.user);
+  const navigate = useNavigate();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  const handleSwitchRole = () => {
+    navigate('/admin');
+  };
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const handleMenuAction = (action) => {
+    setIsMenuOpen(false);
+    // Handle menu actions here
+    console.log(action);
+  };
+
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    if (isMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isMenuOpen]);
 
   return (
     <header className="header">
@@ -16,22 +53,44 @@ const Header = () => {
         </div>
       </div>
       
-      <div className="header-right">        
+      <div className="header-right">
+        <button className="switch-role-btn" onClick={handleSwitchRole}>
+          Switch Role
+        </button>
+        
         <div className="notification-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
+          <BellIcon />
           {user.notifications > 0 && (
             <span className="notification-badge">{user.notifications}</span>
           )}
         </div>
-       <button className="switch-role-btn">
-        <div className="user-profile">
-          <div className="user-avatar">{user.initials}</div>
-          <span className="user-name">{user.name}</span>
+        
+        <div className="user-profile-container" ref={menuRef}>
+          <button className="user-profile" onClick={toggleMenu}>
+            <div className="user-avatar">{user.initials}</div>
+            <span className="user-name">{user.name}</span>
+          </button>
+          
+          {isMenuOpen && (
+            <div className="user-menu">
+              <div className="user-menu-divider"></div>
+              <button className="user-menu-item" onClick={() => handleMenuAction('account')}>
+                <span className="menu-item-label">My Account</span>
+              </button>
+              <button className="user-menu-item" onClick={() => handleMenuAction('profile')}>
+                <UserIcon />
+                <span className="menu-item-label">Profile</span>
+              </button>
+              <button className="user-menu-item" onClick={() => handleMenuAction('settings')}>
+                <span className="menu-item-label">Settings</span>
+              </button>
+              <div className="user-menu-divider"></div>
+              <button className="user-menu-item" onClick={() => handleMenuAction('logout')}>
+                <span className="menu-item-label">Logout</span>
+              </button>
+            </div>
+          )}
         </div>
-      </button>
       </div>
     </header>
   );
