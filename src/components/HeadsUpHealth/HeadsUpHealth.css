@@ -1,0 +1,75 @@
+.headsup-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+}
+
+.sync-status {
+  margin-top: 1.5rem;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.connected {
+  background-color: #51cf66;
+}
+
+.status-text {
+  flex: 1;
+}
+
+.status-label {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.status-time {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #868e96;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .headsup-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .headsup-card {
+    padding: 1rem;
+  }
+
+  .card-header h3 {
+    font-size: 1rem;
+  }
+
+  .card-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .status-label {
+    font-size: 0.9rem;
+  }
+
+  .status-time {
+    font-size: 0.8rem;
+  }
+}
+

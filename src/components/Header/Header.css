@@ -1,0 +1,211 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e9ecef;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  background-color: #20c997;
+  color: white;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.header-title h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.header-title p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #868e96;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.switch-role-btn {
+  padding: 0.5rem 1rem;
+  /* border: 1px solid #dee2e6; */
+  border: none;
+  background-color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #495057;
+  transition: all 0.2s;
+  &:hover {
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
+    border-radius: 12px;
+    border: 1px solid #adb5bd;
+  }
+}
+
+.switch-role-btn:hover {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.notification-icon {
+  position: relative;
+  cursor: pointer;
+  color: #495057;
+  transition: color 0.2s;
+}
+
+.notification-icon:hover {
+  color: #212529;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: #fa5252;
+  color: white;
+  font-size: 0.625rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e7f5ff;
+  color: #1971c2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #212529;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 0.95rem;
+  }
+
+  .header-title h1 {
+    font-size: 1rem;
+  }
+
+  .header-title p {
+    font-size: 0.75rem;
+  }
+
+  .switch-role-btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .header-right {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0.75rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+
+  .logo-container {
+    gap: 0.5rem;
+  }
+
+  .header-title h1 {
+    font-size: 1rem;
+  }
+
+  .header-title p {
+    display: none;
+  }
+
+  .header-right {
+    gap: 0.75rem;
+  }
+
+  .switch-role-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+
+  .notification-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
